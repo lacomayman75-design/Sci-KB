@@ -1306,11 +1306,20 @@ textarea{user-select:text}
 
 
   // CẬP NHẬT SÂN KHẤU CHỌN NHÂN VẬT 3 CỘT
-  function refreshSelectStage() {
+
+
+   function refreshSelectStage() {
     const grid = document.getElementById('roster-grid');
     grid.innerHTML = '';
-    const allIdx = VIS.filter(i => rosterFilter === 'all' || DISC_OF[FIGHTERS_DB[i].id] === rosterFilter), rows = [];
+    const sourceIdx = rosterFilter === 'all' ? VIS : FIGHTERS_DB.map((_, i) => i);
+    const allIdx = sourceIdx.filter(i => rosterFilter === 'all' || DISC_OF[FIGHTERS_DB[i].id] === rosterFilter), rows = [];
+    if (rosterFilter !== 'all' && allIdx.length && !allIdx.includes(p1Idx)) {
+      p1Idx = allIdx[0];
+    }
     for (let i = 0; i < allIdx.length; i += 4) rows.push(allIdx.slice(i, i + 4));
+
+
+
     rows.forEach(rowIndices => {
       const rowDiv = document.createElement('div');
       rowDiv.className = 'r-row';
